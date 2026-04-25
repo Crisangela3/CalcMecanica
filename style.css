@@ -1,0 +1,30 @@
+:root {
+    --primary: #003366;
+    --accent: #f26522;
+}
+
+body {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.servico-item-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    padding: 16px;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    border-left: 6px solid var(--primary);
+    margin-bottom: 8px;
+}
+
+input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--primary);
+}
+
+input:focus {
+    outline: 2px solid var(--primary);
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mecânica Diesel Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-100 font-sans pb-20">
+
+    <nav class="bg-blue-900 text-white p-4 shadow-lg sticky top-0 z-40 flex justify-between items-center">
+        <h1 class="font-bold text-lg">Mecânica Diesel Pro</h1>
+        <button onclick="abrirPainelMecanico()" class="bg-orange-500 text-white text-xs px-3 py-2 rounded-lg font-bold uppercase">Área do Mecânico</button>
+    </nav>
+
+    <main class="p-4 max-w-2xl mx-auto">
+        
+        <section id="servicos" class="space-y-6">
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-200">
+                <h2 class="text-xl font-bold mb-4 text-blue-900">Gerador de Orçamento</h2>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-600">Nome/Email do Cliente</label>
+                        <input type="text" id="dadosCliente" placeholder="Ex: João da Silva" class="w-full mt-1 border p-3 rounded-xl bg-gray-50">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-600">As peças são de quem?</label>
+                        <select id="origemPecas" class="w-full mt-1 border p-3 rounded-xl bg-gray-50">
+                            <option value="oficina">Oficina (Cobrar valor normal)</option>
+                            <option value="cliente">Cliente (Mão de obra + 30%)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6">
+                <h3 class="font-bold text-gray-700 mb-3">Selecione os Serviços Realizados:</h3>
+                <div id="listaServicos" class="space-y-2">
+                    </div>
+            </div>
+
+            <button onclick="gerarOrcamento()" class="w-full bg-green-600 text-white font-black py-4 rounded-2xl shadow-lg hover:bg-green-700 transition-all flex justify-center items-center gap-2">
+                📄 GERAR E ENVIAR ORÇAMENTO
+            </button>
+        </section>
+
+        <div id="modalMecanico" class="hidden fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center p-4 z-50">
+            <div class="bg-slate-900 text-white w-full max-w-md rounded-3xl p-6 border border-gray-700 shadow-2xl overflow-y-auto max-h-[90vh]">
+                <div class="flex justify-between items-center border-b border-gray-800 pb-4 mb-4">
+                    <h2 class="text-xl font-bold text-orange-400">📊 Painel Estratégico</h2>
+                    <button onclick="fecharPainel()" class="text-gray-400 text-3xl">&times;</button>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="bg-slate-800 p-4 rounded-xl border border-gray-700">
+                        <h3 class="text-sm font-bold text-gray-400 mb-2 uppercase">Cadastrar Novo Serviço</h3>
+                        <input type="text" id="novoNome" placeholder="Nome do Serviço" class="w-full mb-2 p-2 rounded bg-slate-700 text-white">
+                        <input type="number" id="novoPreco" placeholder="Preço Base R$" class="w-full mb-2 p-2 rounded bg-slate-700 text-white">
+                        <button onclick="adicionarServico()" class="w-full bg-orange-500 py-2 rounded font-bold uppercase text-xs">Adicionar ao Banco</button>
+                    </div>
+
+                    <div class="bg-slate-800 p-4 rounded-xl border border-gray-700">
+                        <h3 class="text-sm font-bold text-gray-400 mb-2 uppercase">Análise Financeira</h3>
+                        <input type="number" id="custoOperacional" oninput="calcularLucroReal()" placeholder="Custo Fixo (R$)" class="w-full mb-2 p-2 rounded bg-slate-700 text-white">
+                        <input type="number" id="impostoPorcentagem" oninput="calcularLucroReal()" placeholder="Imposto (%)" class="w-full mb-2 p-2 rounded bg-slate-700 text-white">
+                        
+                        <div class="flex justify-between mt-2 border-t border-gray-700 pt-2">
+                            <span>Total Bruto:</span>
+                            <span id="pBruto" class="font-bold text-green-400">R$ 0.00</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Lucro Líquido:</span>
+                            <span id="pLucroLiquido" class="font-bold text-orange-400">R$ 0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
